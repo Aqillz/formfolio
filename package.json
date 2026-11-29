@@ -1,0 +1,27 @@
+{
+  "name": "formfolio",
+  "version": "1.0.0",
+  "description": "Detect, review, fill, and export searchable PDF forms in your browser.",
+  "scripts": {
+    "test": "npm run build && node --test",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "pdf",
+    "pdfjs",
+    "pdf-lib",
+    "document-processing",
+    "indexeddb"
+  ],
+  "author": "Danial Aqil",
+  "homepage": "https://aqillz.github.io/formfolio/",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

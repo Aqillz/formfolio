@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Identify, review, fill and export fields on searchable PDF forms."
+    />
+    <title>Formfolio | PDF form workspace</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="./" aria-label="Formfolio home"
+          ><span class="brand-icon" aria-hidden="true">F</span>Formfolio</a
+        ><span class="tag">PDF WORKSPACE</span
+        ><a class="credit" href="https://danial-aqil.vercel.app/"
+          >Danial Aqil</a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Turn paper forms<br />into digital workflows.</h1>
+          <p>
+            Upload a searchable PDF, review the detected fields, and export your
+            answers onto the original document.
+          </p>
+        </div>
+        <div class="privacy">
+          <span aria-hidden="true">◆</span> PDFs are processed in your browser
+        </div>
+      </section>
+      <section class="source" aria-label="Select a document">
+        <label class="button primary upload"
+          >Upload PDF<input
+            type="file"
+            id="upload"
+            accept=".pdf,application/pdf"
+        /></label>
+        <button id="demo">Try sample form</button>
+        <select id="recent" aria-label="Saved documents">
+          <option value="">Saved documents</option>
+        </select>
+      </section>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      <section class="workspace" aria-label="Form workspace">
+        <article class="panel document">
+          <div class="panel-head">
+            <div>
+              <h2>Original document</h2>
+              <p id="filename">No PDF selected</p>
+            </div>
+            <div id="pages" class="controls" hidden>
+              <button id="prev" aria-label="Previous page">‹</button
+              ><span id="page"></span
+              ><button id="next" aria-label="Next page">›</button>
+            </div>
+          </div>
+          <div class="surface">
+            <div class="empty" id="empty-preview">
+              <div class="paper-icon" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <h3>Document preview</h3>
+              <p>Open a PDF or try the sample form.</p>
+            </div>
+            <div id="sheet" hidden>
+              <canvas id="canvas" aria-label="Original PDF page"></canvas>
+              <div id="overlay"></div>
+            </div>
+          </div>
+        </article>
+        <article class="panel entry">
+          <div class="panel-head">
+            <div>
+              <h2>Digital form</h2>
+              <p id="count">Detected fields will appear here</p>
+            </div>
+            <button id="add" hidden>Add field</button>
+          </div>
+          <div class="entry-body">
+            <p id="field-help">
+              Upload a PDF to detect fields. You can add or adjust fields before
+              entering your answers.
+            </p>
+            <div id="edit"></div>
+            <div id="fields"></div>
+          </div>
+          <div id="actions" class="actions" hidden>
+            <button id="save">Save entry</button
+            ><button class="primary" id="export">Export PDF</button>
+          </div>
+        </article>
+      </section>
+      <footer>
+        Formfolio <span>Searchable PDFs · Up to 15 MB and 30 pages</span>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
